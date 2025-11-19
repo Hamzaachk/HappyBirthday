@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Happy 21st Birthday, Fatna 🎂</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Happy+Monkey&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-gradient: radial-gradient(circle at top, #ffe5f7, #2a1b4a);
+        --card-bg: rgba(18, 18, 40, 0.9);
+        --accent: #ff9edb;
+        --accent-soft: rgba(255, 158, 219, 0.15);
+        --text-main: #ffffff;
+        --text-soft: #e3ddff;
+        --pill-bg: rgba(255, 255, 255, 0.12);
+        --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+        --radius-big: 28px;
+        --radius-small: 16px;
+        --transition-fast: 0.25s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: 'Happy Monkey', system-ui, -apple-system, BlinkMacSystemFont,
+          'Segoe UI', sans-serif;
+        min-height: 100vh;
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 24px 14px 40px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* floating hearts background */
+      .heart-flow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .heart-flow span {
+        position: absolute;
+        color: rgba(255, 182, 222, 0.2);
+        font-size: 18px;
+        animation: floatUp 14s linear infinite;
+      }
+
+      .heart-flow span:nth-child(1) {
+        left: 8%;
+        bottom: -10%;
+        font-size: 20px;
+        animation-duration: 16s;
+      }
+
+      .heart-flow span:nth-child(2) {
+        left: 25%;
+        bottom: -15%;
+        font-size: 24px;
+        animation-duration: 18s;
+        animation-delay: 2s;
+      }
+
+      .heart-flow span:nth-child(3) {
+        left: 45%;
+        bottom: -12%;
+        font-size: 16px;
+        animation-duration: 14s;
+        animation-delay: 4s;
+      }
+
+      .heart-flow span:nth-child(4) {
+        left: 65%;
+        bottom: -18%;
+        font-size: 26px;
+        animation-duration: 17s;
+        animation-delay: 1s;
+      }
+
+      .heart-flow span:nth-child(5) {
+        left: 82%;
+        bottom: -10%;
+        font-size: 20px;
+        animation-duration: 15s;
+        animation-delay: 3s;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-50vh) translateX(10px);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100vh) translateX(-10px);
+          opacity: 0;
+        }
+      }
+
+      .hero {
+        max-width: 820px;
+        text-align: center;
+        padding: 26px 22px 32px;
+        border-radius: var(--radius-big);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.13),
+          rgba(17, 10, 40, 0.9)
+        );
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: '★';
+        position: absolute;
+        font-size: 28px;
+        color: rgba(255, 255, 255, 0.3);
+        animation: floatStar 7s infinite linear;
+      }
+
+      .hero::before {
+        top: 14px;
+        left: 18px;
+      }
+
+      .hero::after {
+        bottom: 10px;
+        right: 26px;
+        animation-delay: 1.5s;
+      }
+
+      @keyframes floatStar {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-6px) rotate(10deg);
+        }
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(2.1rem, 4vw, 2.8rem);
+        margin-bottom: 8px;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+        color: var(--text-soft);
+        max-width: 620px;
+        margin: 0 auto 18px;
+      }
+
+      .hero .date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--pill-bg);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        font-size: 0.82rem;
+        color: var(--text-soft);
+        margin-bottom: 12px;
+      }
+
+      .hero .date-pill span.emoji {
+        font-size: 1.1rem;
+      }
+
+      .hero button {
+        margin-top: 10px;
+        border: none;
+        cursor: pointer;
+        padding: 11px 26px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ff66c4, #ffc861);
+        color: #2a1235;
+        font-weight: 700;
+        font-size: 0.98rem;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), filter var(--transition-fast);
+      }
+
+      .hero button:hover {
+        transform: translateY(-1px) scale(1.02);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+        filter: brightness(1.03);
+      }
+
+      .hero button:active {
+        transform: translateY(1px) scale(0.99);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .scroll-hint {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.65);
+        align-items: center;
+      }
+
+      .scroll-hint span.arrow {
+        animation: bounce 1.8s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(4px);
+        }
+      }
+
+      main {
+        width: 100%;
+        max-width: 960px;
+        margin-top: 26px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(22px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+
+      main.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .profile-card {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        background: var(--card-bg);
+        border-radius: var(--radius-big);
+        padding: 18px 18px 20px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        align-items: center;
+      }
+
+      .avatar-frame {
+        position: relative;
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        padding: 4px;
+        background: conic-gradient(
+          from 180deg,
+          #ff9edb,
+          #ffc861,
+          #7cf3ff,
+          #c4a0ff,
+          #ff9edb
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      }
+
+      .avatar-frame img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #120e2a;
+      }
+
+      .avatar-glow {
+        position: absolute;
+        inset: 3px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 15%, #ffffff30, transparent);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      /* cute halo over her picture */
+      .halo {
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-10deg);
+        width: 70px;
+        height: 18px;
+        border-radius: 999px;
+        border: 3px solid rgba(255, 248, 190, 0.9);
+        box-shadow: 0 0 16px rgba(255, 243, 150, 0.9);
+        opacity: 0.9;
+      }
+
+      .profile-info {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .profile-info h2 {
+        font-size: 1.5rem;
+        margin-bottom: 2px;
+      }
+
+      .profile-info .tagline {
+        font-size: 0.95rem;
+        color: var(--text-soft);
+        margin-bottom: 10px;
+      }
+
+      .profile-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .badge {
+        font-size: 0.75rem;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: var(--pill-bg);
+        color: var(--text-soft);
+      }
+
+      .profile-date {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .section-title {
+        margin-top: 24px;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 40%;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff9edb, #ffc861);
+        opacity: 0.8;
+      }
+
+      .section-subtitle {
+        font-size: 0.86rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+      }
+
+      .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+      }
+
+      .gift-card {
+        position: relative;
+        padding: 16px 13px 15px;
+        border-radius: var(--radius-small);
+        background: radial-gradient(
+            circle at top left,
+            rgba(255, 255, 255, 0.18),
+            transparent
+          ),
+          linear-gradient(145deg, #2c1a4d, #120f29);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform var(--transition-fast),
+          box-shadow var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .gift-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          circle at 10% -10%,
+          rgba(255, 255, 255, 0.22),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+
+      .gift-card:hover {
+        transform: translateY(-4px) scale(1.02);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6);
+        border-color: rgba(255, 158, 219, 0.9);
+      }
+
+      .gift-card:hover::before {
+        opacity: 1;
+      }
+
+      .gift-card.clicked {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      .gift-emoji {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      .gift-title {
+        font-size: 0.98rem;
+        margin-bottom: 4px;
+      }
+
+      .gift-text {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .hint {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
+      }
+
+      .reasons-card {
+        margin-top: 26px;
+        background: var(--card-bg);
+        border-radius: var(--radius-big);
+        padding: 18px 18px 20px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .reasons-list {
+        margin-top: 8px;
+        padding-left: 18px;
+        columns: 2;
+        column-gap: 32px;
+      }
+
+      .reasons-list li {
+        font-size: 0.82rem;
+        margin-bottom: 4px;
+        break-inside: avoid;
+      }
+
+      @media (max-width: 680px) {
+        .reasons-list {
+          columns: 1;
+        }
+      }
+
+      .letter-card {
+        margin-top: 24px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.09),
+          rgba(13, 8, 34, 0.95)
+        );
+        border-radius: var(--radius-big);
+        padding: 18px 18px 20px;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .letter-card::before {
+        content: '♥';
+        position: absolute;
+        font-size: 80px;
+        color: rgba(255, 158, 219, 0.08);
+        right: -14px;
+        bottom: -28px;
+        transform: rotate(-18deg);
+      }
+
+      .letter-text {
+        font-size: 0.9rem;
+        color: var(--text-soft);
+        line-height: 1.6;
+      }
+
+      .letter-text p + p {
+        margin-top: 7px;
+      }
+
+      footer {
+        margin-top: 24px;
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+      }
+
+      footer span.me {
+        color: var(--accent);
+      }
+
+      footer a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 640px) {
+        .section-title::after {
+          width: 60%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- floating hearts -->
+    <div class="heart-flow" aria-hidden="true">
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+      <span>♥</span>
+    </div>
+
+    <!-- audio -->
+    <audio id="birthdayAudio" src="./happybirthday.mp3" preload="auto"></audio>
+
+    <!-- HERO / intro -->
+    <section class="hero">
+      <div class="date-pill">
+        <span class="emoji">📅</span>
+        <span>20 November • 21st Birthday Edition</span>
+      </div>
+
+      <h1>
+        Happy 21st Birthday, <span>Fatna</span> 🎂
+      </h1>
+
+      <p>
+        Today the world is officially 21 years luckier because you exist. This
+        little website is just my way of saying <strong>thank you</strong> for
+        being you – for your smile, your chaos, your softness, and all the ways
+        you make my life more beautiful. 💚
+      </p>
+
+      <button id="startBtn">Click here to open your surprise 🎁</button>
+
+      <div class="scroll-hint">
+        <span class="arrow">⬇</span>
+        <span>Turn your sound on for the full vibes</span>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+      <!-- profile card -->
+      <section class="profile-card">
+        <div class="avatar-frame">
+          <span class="halo"></span>
+          <!-- put a photo named fatna.jpg in the same folder -->
+          <img src="./fatna.jpg" alt="Photo of birthday girl, Fatna" />
+          <div class="avatar-glow"></div>
+        </div>
+
+        <div class="profile-info">
+          <h2>Fatna • 21 years of sunshine ✨</h2>
+          <p class="tagline">
+            To the Princess who makes every normal day feel like a soft festival.
+          </p>
+
+          <div class="profile-badges">
+            <span class="badge">Born: 20 November</span>
+            <span class="badge">Age: 21 🎮</span>
+            <span class="badge">Role: Main Character in my story</span>
+          </div>
+
+          <p class="profile-date">
+            Today is about you. No stress, no overthinking, just you being
+            loved, celebrated and slightly spoiled. 🫶
+          </p>
+        </div>
+      </section>
+
+      <!-- gift cards -->
+      <h2 class="section-title">Your little digital gifts 🎁</h2>
+      <p class="section-subtitle">
+        Each one is a tiny piece of how I see you and how grateful I am to have
+        you.
+      </p>
+      <p class="hint">Tip: tap / click the cards, hover on them, enjoy 💫</p>
+
+      <section class="gift-grid">
+        <article class="gift-card">
+          <div class="gift-emoji">🥳</div>
+          <h3 class="gift-title">How happy I am for you today</h3>
+          <p class="gift-text">
+            Imagine the loudest, craziest birthday party, then multiply it by 21
+            – that is how hyped I am that you exist.
+          </p>
+        </article>
+
+        <article class="gift-card">
+          <div class="gift-emoji">😍</div>
+          <h3 class="gift-title">Your entrance effect</h3>
+          <p class="gift-text">
+            When you walk into any room, the energy changes. People notice,
+            even when you do not. You are quietly magnetic.
+          </p>
+        </article>
+
+        <article class="gift-card">
+          <div class="gift-emoji">💚</div>
+          <h3 class="gift-title">If I had one word</h3>
+          <p class="gift-text">
+            “Soft-strong.” You feel like comfort, but you also survive things
+            others would break from. You are art and armor at the same time.
+          </p>
+        </article>
+
+        <article class="gift-card">
+          <div class="gift-emoji">🔥</div>
+          <h3 class="gift-title">Your secret superpower</h3>
+          <p class="gift-text">
+            The way you laugh, the way you tell stories, the way you care –
+            that is the kind of energy that stays in people’s memories.
+          </p>
+        </article>
+
+        <article class="gift-card">
+          <div class="gift-emoji">🥂</div>
+          <h3 class="gift-title">To many more years</h3>
+          <p class="gift-text">
+            Here is to your 21, your dreams, your glow-up, and all the versions
+            of you the world has not even met yet.
+          </p>
+        </article>
+
+        <article class="gift-card">
+          <div class="gift-emoji">🌙</div>
+          <h3 class="gift-title">My favorite safe place</h3>
+          <p class="gift-text">
+            You are the person I think of when I want calm, when I want peace,
+            when I want to share good news or stupid memes or be freaky. You
+            are home.
+          </p>
+        </article>
+      </section>
+
+      <!-- 21 reasons -->
+      <section class="reasons-card">
+        <h2 class="section-title">21 little reasons why I adore you 💌</h2>
+        <p class="section-subtitle">
+          There are more than 21, but let us start with these:
+        </p>
+
+        <ol class="reasons-list">
+          <li>Your laugh when something is really, really funny.</li>
+          <li>The way you say my name.</li>
+          <li>You are thick and sexy and gentle</li>
+          <li>Your eyes when you are excited about something.</li>
+          <li>Your mix of chaos and tenderness.</li>
+          <li>The way you try, even when you are tired.</li>
+          <li>Your random little stories about your day.</li>
+          <li>How you can turn a boring moment into something cute.</li>
+          <li>Your style, even on “lazy” days.</li>
+          <li>The way you think deeply about things.</li>
+          <li>
+            How you always say li3jbk and make efforts to make me happy(yes,
+            even that).
+          </li>
+          <li>Your honesty when something bothers you.</li>
+          <li>Your soft side that not everyone gets to see.</li>
+          <li>The way you support me without even realizing it.</li>
+          <li>
+            Your voice, especially when you are half-asleep or when you want to
+            know something.
+          </li>
+          <li>How you light up when you talk about what you love.</li>
+          <li>The way you make everything feel more special.</li>
+          <li>Your courage, even when you feel scared.</li>
+          <li>Your beautiful heart, even after everything you lived.</li>
+          <li>The fact that you chose to let me be part of your life.</li>
+          <li>
+            Simply: because you are you. And that is more than enough.
+          </li>
+        </ol>
+      </section>
+
+      <!-- letter -->
+      <section class="letter-card">
+        <h2 class="section-title">A tiny letter to you ✍️</h2>
+        <div class="letter-text">
+          <p>
+            Dear Fatna, if I could pause time, I would probably freeze it on a
+            random moment with you – nothing big, just you talking, laughing,
+            complaining, dreaming… because those moments are the ones that stay
+            in my head the longest.
+          </p>
+          <p>
+            You are entering 21 with so much strength, softness and potential.
+            I know there are days where you doubt yourself, where you feel
+            tired, where the future looks blurry – but even on those days, I
+            look at you and I see someone incredibly brave.
+          </p>
+          <p>
+            My wish for you this year is simple: more peace in your heart, more
+            reasons to smile, more proof that you deserve good things just by
+            existing. I will be here, cheering for you, annoying you, supporting
+            you, and reminding you how precious you are (and how thick you are)
+            – over and over again.
+          </p>
+          <p>
+            Joyeux anniversaire, habibti. Thank you for being the most beautiful
+            part of my “everyday”.
+          </p>
+          <p>With all my love,</p>
+          <p>
+            <strong
+              >– Sui AKA Chicken Joe AKA Motto Motto AKA Hamza</strong
+            >
+            💚
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        Made with a ridiculous amount of love by
+        <span class="me">someone who is very proud of you</span> ✨
+      </footer>
+    </main>
+
+    <script>
+      const startBtn = document.getElementById('startBtn');
+      const mainContent = document.getElementById('mainContent');
+      const audio = document.getElementById('birthdayAudio');
+
+      startBtn.addEventListener('click', () => {
+        // show main content
+        mainContent.classList.add('visible');
+
+        // try to play music (browser might block autoplay, but at least we try)
+        if (audio) {
+          audio
+            .play()
+            .catch(() =>
+              console.log(
+                'Autoplay blocked by browser, user needs to tap to enable sound.'
+              )
+            );
+        }
+
+        // smooth scroll to main
+        mainContent.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // click feedback on gift cards
+      document.querySelectorAll('.gift-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.add('clicked');
+          setTimeout(() => card.classList.remove('clicked'), 180);
+        });
+      });
+    </script>
+  </body>
+</html>
